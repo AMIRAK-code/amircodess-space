@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>amir.party · Amirhossein Akbari</title>
+  <meta name="description" content="Amirhossein Akbari, software engineer and creative lead in Turin. A first-person pixel game where you walk the city and blast (or open) his GitHub projects.">
+  <meta property="og:title" content="amir.party">
+  <meta property="og:description" content="Walk the city. Blast my projects with a shotgun, or press E to open them.">
+  <meta name="theme-color" content="#140a24">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>💥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="screen" aria-label="First-person city street with Amir's GitHub projects"></canvas>
+
+  <div id="hud" hidden>
+    <div class="hud-box"><small>STANDING</small><b id="hud-left">10</b></div>
+    <div class="hud-box"><small>DESTROYED</small><b id="hud-kills">0</b></div>
+    <div id="prompt" class="hud-prompt" aria-live="polite"></div>
+    <div class="hud-box"><small>AMMO</small><b>∞</b></div>
+    <button class="hud-btn" id="btn-resume" title="Resume (R)">📄<span> RESUME</span></button>
+    <button class="hud-btn" id="btn-sound" title="Sound (M)">🔊</button>
+  </div>
+
+  <div id="touch" hidden>
+    <div id="stick"><i></i></div>
+    <button id="t-fire" aria-label="Fire">FIRE</button>
+    <button id="t-use" aria-label="Open">E</button>
+  </div>
+
+  <div id="banner" hidden></div>
+
+  <section id="start" class="overlay">
+    <div class="start-card">
+      <p class="pixel kicker">AMIR.PARTY</p>
+      <h1 class="pixel">PROJECT<br>DESTROYER</h1>
+      <p class="lead">Walk down the street. My <b>top 10 GitHub projects</b> are waiting.<br>Blast them with a shotgun, or press <b>E</b> to open them. Resume HQ is at the end of the road.</p>
+      <ul class="keys">
+        <li><kbd>W A S D</kbd> move</li>
+        <li><kbd>Mouse</kbd> / <kbd>← →</kbd> look</li>
+        <li><kbd>Click</kbd> / <kbd>Space</kbd> shoot</li>
+        <li><kbd>E</kbd> open project</li>
+        <li><kbd>R</kbd> resume · <kbd>M</kbd> sound</li>
+      </ul>
+      <button id="play" class="pixel big">▶ PLAY</button>
+      <button id="skip" class="link">Just show me the resume →</button>
+      <p class="loading pixel" id="loading">LOADING REPOS…</p>
+    </div>
+  </section>
+
+  <section id="card" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="card-title">
+    <div class="panel">
+      <button class="close" data-close aria-label="Close">✕</button>
+      <p class="pixel kicker" id="card-kicker">PROJECT</p>
+      <h2 id="card-title"></h2>
+      <p id="card-desc"></p>
+      <p class="meta" id="card-meta"></p>
+      <div class="actions" id="card-actions"></div>
+    </div>
+  </section>
+
+  <section id="resume" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="resume-title">
+    <div class="panel wide">
+      <button class="close" data-close aria-label="Close">✕</button>
+      <div id="resume-body"></div>
+    </div>
+  </section>
+
+  <script type="module" src="/game.js"></script>
+</body>
+</html>
